@@ -1,7 +1,5 @@
-Problem Statement
-
-Our target audience is new or inexperienced cooks who wish to tackle more
-complex or novel recipes that they have not previously attempted--whether that be in the
+The target audience for this application is new or inexperienced cooks who wish to tackle more
+complex or novel recipes that they have not previously attempted; whether that be in the
 form of having brand-new recipes to follow or needing help on managing specific parts
 of a complicated dish. Sous is an application that aims to allow users to add ingredients to their virtual fridge/freezer/pantry
 along with the count and expiration dates for a way to track their groceries. The user can then get 
