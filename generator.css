@@ -1,0 +1,377 @@
+.container {
+  zoom: 0.80;
+  content: "";
+  clear: both;
+  display: table;
+
+}
+
+.option {
+  width: 1325px;
+  height: 100px;
+  text-align: center;
+  margin-left: 50px;
+  margin-right: 50px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  background-color: rgb(139, 203, 67);
+  color: white;
+
+  border: none;
+  border-radius: 15px;
+  font-size: 23px; 
+  transition: background-color 0.3s, transform 0.3s; 
+
+  display: flex;            /* Added */
+  justify-content: center;  /* Added */
+  align-items: center;      /* Added */
+}
+
+.dietary-restrictions {
+  width: 1285px;
+  height: auto;
+  text-align: center;
+  margin-left: 50px;
+  margin-right: 50px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  background-color: rgba(204, 233, 174);
+  color: rgb(0, 0, 0);
+
+  border: none;
+  border-radius: 15px;
+  font-size: 23px; 
+  transition: background-color 0.3s, transform 0.3s; 
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.dietary-restrictions form {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.dietary-restrictions input[type="text"] {
+  width: 300px;
+  font-size: 18px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  margin-right: 10px;
+}
+
+.dietary-restrictions input[type="submit"] {
+  font-size: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+}
+
+.dietary-list {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: flex-start; /* Align items to the start (left) */
+}
+
+.dietary-item {
+  background-color: rgb(255, 255, 255);
+  padding: 10px;
+  margin: 5px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(20% - 10px); /* Take up a fifth of the width with some margin */
+  box-sizing: border-box; /* Ensure padding and border are included in the width */
+}
+
+.dietary-item button {
+  background-color: #ff0000;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+#cuisine-type {
+  background-color: white;
+}
+
+.cuisine {
+  width: 1285px;
+  height: 100px;
+  text-align: center;
+  margin-left: 50px;
+  margin-right: 50px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  background-color: rgba(204, 233, 174);
+  color: rgba(51, 51, 51, .85);
+  font-weight: bold;
+
+  border: none;
+  border-radius: 15px;
+  font-size: 23px;  
+  transition: background-color 0.3s, transform 0.3s; 
+
+  display: flex;   
+  justify-content: space-between;
+  align-items: center;   
+  padding: 0 20px;
+}
+
+.cuisine p {
+  margin: 0; 
+}
+
+.cuisine form {
+  display: flex;
+  align-items: center;
+}
+
+
+.cuisine input[type="text"] {
+  font-size: 18px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  color: rgba(51, 51, 51, .85);
+  font-weight: bold;
+  background-color: rgba(204, 233, 174);
+  width: 400px; /* Adjust width as necessary */
+  margin-right: 10px;
+}
+
+.virtual-pantry {
+  width: 1285px;
+  height: 100px;
+  margin-left: 50px;
+  margin-right: 50px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  background-color: rgba(204, 233, 174);
+  color: rgba(51, 51, 51, .85);
+  font-weight: bold;
+
+  border: none;
+  border-radius: 15px;
+  font-size: 23px; 
+  transition: background-color 0.3s, transform 0.3s; 
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.virtual-pantry span {
+  margin: 0;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+.serving-size {
+  width: 1285px;
+  height: 100px;
+  margin-left: 50px;
+  margin-right: 50px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  background-color: rgba(204, 233, 174);
+  color: rgba(51, 51, 51, .85);
+  font-weight: bold;
+
+  border: none;
+  border-radius: 15px;
+  font-size: 23px; 
+  transition: background-color 0.3s, transform 0.3s; 
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px; 
+}
+
+.serving-size span {
+  margin: 0;
+}
+
+.serving-size select {
+  font-size: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: white;
+  color: rgba(51, 51, 51, .85);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.time-limit {
+  width: 1285px;
+  height: 100px;
+  margin-left: 50px;
+  margin-right: 50px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  background-color: rgba(204, 233, 174);
+  color: rgba(51, 51, 51, .85);
+  font-weight: bold;
+
+  border: none;
+  border-radius: 15px;
+  font-size: 23px; 
+  transition: background-color 0.3s, transform 0.3s; 
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;  
+}
+
+.time-limit span {
+  margin: 0;
+}
+
+.time-limit input[type="number"] {
+  font-size: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: white;
+  color: #000000;
+  width: 100px;
+  text-align: right;
+}
+
+.other-concerns {
+  width: 1285px;
+  height: 100px; /* Adjust height for a smaller box */
+  margin-left: 50px;
+  margin-right: 50px;
+  margin-top: 20px; /* Add margin on top */
+  margin-bottom: 20px; /* Add margin on bottom */
+
+  background-color: rgba(204, 233, 174);
+  color: rgba(51, 51, 51, .85);
+  font-weight: bold;
+
+  border: none;
+  border-radius: 15px;
+  font-size: 23px; 
+  cursor: pointer; 
+  transition: background-color 0.3s, transform 0.3s; 
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;  /* Provide space on the sides */
+}
+
+.other-concerns span {
+  margin: 0;
+}
+
+.other-concerns textarea {
+  font-size: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: white;
+  color: #000000;
+  width: 600px; /* Adjust width as necessary */
+  height: 50px; /* Adjust height as necessary */
+}
+.generate-button-container {
+  width: 100%;
+  text-align: center;
+  margin: 20px 0; /* Adjust the margin as needed */
+}
+
+#generate-button {
+  background-color: rgb(59, 147, 44);
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 15px;
+  font-size: 23px;
+  padding: 15px 30px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s; 
+}
+
+#generate-button:hover {
+  background-color: #218838; /* Slightly darker green for hover effect */
+  transform: scale(1.05); /* Slightly enlarge the button on hover */
+}
+
+.button-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Makes the container full-height of the viewport */
+  background-color: #f0f0f0; 
+}
+
+.loading-signifier {
+  display: inline-block;
+  margin-left: 20px;
+  font-size: 20px;
+  color: #007bff;
+}

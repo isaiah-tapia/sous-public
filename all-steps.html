@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sous</title>
+    <link rel="stylesheet" href="all-steps.css">
+</head>
+<body>
+    <div class="taskbar-container">
+        <header>
+            <div class="taskbar">
+                <div class="left">
+                    <a href="home.html" style="text-decoration: none;">
+                        <h1>SOUS</h1>
+                    </a>
+                </div>
+                <div class="right">
+                    <a href="./SousExport/kitchen/virtual-freezer.html">
+                        <button id="virtual-kitchen-button">Virtual-Ingredients</button>
+                    </a>
+                    <a href="generator.html">
+                        <button id="generator-button">Generator</button>
+                    </a>
+                    <div class="user-actions">
+                        <a href="account.html"><img src="user-icon.png" alt="User"></a>
+                        <a href="favorites.html"><img src="heart-icon.png" alt="Favorites"></a>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="body-container">
+        </header>
+        <a href="six-recipes.html" id="back-button">
+            <button class="return-button">&lt; Return</button>
+        </a>
+        <div class="title"><h1>Steps:</h1></div>
+        
+        <div class="container">
+            <main>
+                <div class="instructions" id="instructions">
+                    <!-- Steps will be dynamically inserted here -->
+                </div>
+                <br>
+                <div class="query">
+                    <input type="text" placeholder="Type your questions here..." id="query-input">
+                    <button id="mic-button"><img src="mic.png" alt="Microphone"></button>
+                </div>
+                <button id="submit-query-button" class="generate-button">Generate</button>
+<a href="favorites.html"><button class="favorite-button">Add to Favorites</button></a>
+            </main>
+        </div>
+    </div>
+    <script>
+        // Sample JSON data
+        const recipeStr = localStorage.getItem("recipe-" + localStorage.getItem("chosen"));
+        const JSONrecipe = JSON.parse(recipeStr);
+        const recipeData = {
+            name: JSONrecipe["name"],
+            desc: JSONrecipe["desc"],
+            estTime: JSONrecipe["est-time"],
+            servingSize: JSONrecipe["serving-size"],
+            steps: JSONrecipe["steps"],
+            //steps: "1. Chop the hot dog into small pieces and heat until warm. 2. In a bowl, mix together lettuce, tomatoes, cucumbers, and onions. 3. Add the warm hot dog pieces. 4. Drizzle mustard as the dressing. 5. Toss well and serve immediately."
+        };
+
+        localStorage.setItem('steps', recipeData.steps);
+
+
+        // Function to parse and display steps
+        function displaySteps(recipe) {
+            const stepsContainer = document.getElementById('instructions');
+            const steps = recipe.steps.split(/(?:\d\.\s)/).filter(step => step.trim().length > 0); // Split steps string into individual steps and filter out empty strings
+            steps.forEach((step, index) => {
+                // Create step div
+                const stepDiv = document.createElement('div');
+                stepDiv.classList.add('step');
+
+                // Create step title
+                const stepTitle = document.createElement('h2');
+                stepTitle.textContent = `STEP ${index + 1} of ${steps.length}:`;
+
+                // Create step instruction text
+                const instructionText = document.createElement('div');
+                instructionText.classList.add('instruction-text');
+                instructionText.textContent = step.trim();
+
+                // Append title and instruction text to step div
+                stepDiv.appendChild(stepTitle);
+                stepDiv.appendChild(instructionText);
+
+                // Append step div to steps container
+                stepsContainer.appendChild(stepDiv);
+            });
+        }
+
+        // Call function to display steps on page load
+        window.onload = (event) => {
+            displaySteps(recipeData);
+        };
+        
+
+        // Check if the browser supports the Web Speech API
+        if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            const micButton = document.getElementById('mic-button');
+            const queryInput = document.getElementById('query-input');
+
+            micButton.addEventListener('click', () => {
+                recognition.start();
+            });
+
+            recognition.onstart = () => {
+                console.log('Speech recognition started');
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                queryInput.value = transcript;
+                console.log('Speech recognized:', transcript);
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+            };
+
+            recognition.onend = () => {
+                console.log('Speech recognition ended');
+            };
+        } else {
+            console.log('Speech recognition not supported in this browser.');
+        }
+
+        document.getElementById('submit-query-button').addEventListener('click', () => {
+            const queryInput = document.getElementById('query-input').value;
+            localStorage.setItem("query-input", queryInput)
+            window.location.href = `ai-chat.html?query=${"You: " + encodeURIComponent(queryInput)}`;
+        });
+    </script>
+</body>
+</html>

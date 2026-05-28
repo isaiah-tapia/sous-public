@@ -1,0 +1,141 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f4e3;
+    margin: 0;
+    padding: 0;
+    padding-bottom: 20px;
+}
+
+.container {
+    margin: 0 auto;
+}
+
+header h1 {
+    font-size: 2em;
+    margin: 0;
+    color: white;
+} 
+
+.taskbar {
+    background-color: rgba(50,185,2, .63);
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+    margin: 0;
+    height: 90px;
+
+}
+
+.taskbar .left {
+    display: flex;
+    font-size: 35px;
+}
+
+.taskbar .right {
+    padding-top: 20px;
+    display: flex;
+}
+
+.taskbar button {
+    background-color: rgba(50,185,2, 0);
+
+    border: none;
+    color: white;
+    padding: 14px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.taskbar button:hover {
+    background-color: rgba(50,185,2);
+}
+
+img {
+    border-radius: 4px;
+    padding: 5px;
+    width: 40px;
+  }
+
+.user-actions a {
+    margin-left: 10px;
+}
+
+.return-button {
+    background-color: #387bf8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-left: 10px;
+}
+
+.return-button:hover {
+    background-color: #0450dc;
+}
+
+.body-container {
+    padding-left: 20px; 
+    padding-right: 20px; 
+
+}
+
+main h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: #CCE9AE;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.inner-card {
+    background-color: #F0F9DE;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.time {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.servings {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 0.8em;
+    color: #666;
+}
+
+.card button {
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    margin-top: 10px;
+}

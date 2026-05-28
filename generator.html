@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Recipe Generator</title>
+        <link rel="stylesheet" href="generator.css">
+        <link rel="stylesheet" href="six-recipes.css">
+    </head>
+    <header>
+        <div class="taskbar">
+            <div class="left">
+                <a href="home.html" style="text-decoration: none;">
+                    <h1 style="padding: 10px">SOUS</h1>
+                </a>
+            </div>
+            <div class="right">
+                <a href="SousExport/kitchen/virtual-pantry.html">
+                    <button id="virtual-kitchen-button">Virtual-Ingredients</button>
+                </a>
+                <a href="generator.html">
+                    <button id="generator-button">Generator</button>
+                </a>
+                <div class="user-actions">
+                    <a href="login.html"><img src="user-icon.png" alt="User"></a>
+                    <a href="favorites.html"><img src="heart-icon.png" alt="Favorites"></a>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <div class="body-container">
+    </header>
+    <body>
+        <div class="container">
+            <p style="margin-left: 20px; font-size: 20px;"><strong>Filters:</strong></p>
+            <div id="dietary-restrictions" class="dietary-restrictions">
+                <form id="dietary-form">
+                    <input type="text" id="dietary-input" placeholder="Enter dietary restriction...">
+                    <input type="submit" value="Add">
+                </form>
+                <div id="dietary-list" class="dietary-list"></div>
+            </div>
+            <div class="cuisine">
+                <p>Cuisine Type</p>
+                <form action="" class="right">
+                    <input type="text" id="cuisine-type" name="cuisine-type" placeholder="Enter cuisine...">
+                </form>
+            </div>
+            <div class="virtual-pantry">
+                <span>Use only items from virtual pantry?</span>
+                <label class="switch">
+                    <input type="checkbox" id="toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="serving-size">
+                <span>Serving Size</span>
+                <select id="serving-size">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+            </div>
+            <div class="time-limit">
+                <span>Time Limit (minutes)</span>
+                <input type="number" id="time-limit" name="time-limit" min="1">
+            </div>
+            <div class="other-concerns">
+                <span>Other concerns? Looking for something?</span>
+                <textarea id="other-concerns" name="other-concerns" placeholder="Type your concerns here..."></textarea>
+            </div>
+            <div class="generate-button-container" id="button-wrapper">
+                <button id="generate-button">Generate Recipes</button>
+                <div id="loading-signifier" class="loading-signifier" style="display: none;">Loading...</div>
+            </div>
+        </div>
+    </body>
+    <script>
+        let restrictions = [];
+        const generateButton = document.getElementById("generate-button");
+
+        generateButton.addEventListener("click", async () => {
+            let toggledAnswer = "";
+            let onlyTypedIngredients = document.getElementById("toggle").checked;
+            if (!onlyTypedIngredients) {
+                toggledAnswer = "DON'T";
+            }
+            const response = await fetch(
+                'https://noggin.rea.gent/petite-damselfly-8818',
+                {
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: 'Bearer rg_v1_6eqt84582dbwyyqyxz8og1m98uzkwjm6ov48_ngk',
+                    },
+                    body: JSON.stringify({
+                    // fill variables here.
+                    "cuisine": document.getElementById("cuisine-type").value,
+                    "pantry": localStorage.getItem("item-storage"),
+                    "people": document.getElementById("serving-size").value,
+                    "time": document.getElementById("time-limit").value,
+                    "other": document.getElementById("other-concerns").value,
+                    "restrictions": restrictions,
+                    "Dont": toggledAnswer,
+                    }),
+                }
+            ).then(response => response.text());
+            console.log("Response: " + response);
+
+            let startBracketIndex = 0;
+            let endBracketIndex = response.length - 1;
+            
+            while (response[startBracketIndex] != '[') {
+                startBracketIndex += 1;
+            }
+            while (response[endBracketIndex] != ']') {
+                endBracketIndex -= 1;
+            }
+
+            console.log(response.substring(startBracketIndex, endBracketIndex + 1));
+            const parsedStr = JSON.parse(response.substring(startBracketIndex, endBracketIndex + 1));
+            console.log("Parsed: " + parsedStr);
+
+            localStorage.setItem("recipe-1", JSON.stringify(parsedStr[0]));
+            localStorage.setItem("recipe-2", JSON.stringify(parsedStr[1]));
+            localStorage.setItem("recipe-3", JSON.stringify(parsedStr[2]));
+            localStorage.setItem("recipe-4", JSON.stringify(parsedStr[3]));
+            localStorage.setItem("recipe-5", JSON.stringify(parsedStr[4]));
+            localStorage.setItem("recipe-6", JSON.stringify(parsedStr[5]));
+            document.location.href = "six-recipes.html";
+        });
+
+        document.getElementById('dietary-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const dietaryInput = document.getElementById('dietary-input');
+            const dietaryValue = dietaryInput.value.trim();
+            
+            if (dietaryValue !== '') {
+                addDietaryRestriction(dietaryValue);
+                dietaryInput.value = '';
+            }
+        });
+
+        function addDietaryRestriction(value) {
+
+            const dietaryList = document.getElementById('dietary-list');
+            
+            const dietaryItem = document.createElement('div');
+            dietaryItem.className = 'dietary-item';
+            
+            const dietaryText = document.createElement('span');
+            dietaryText.textContent = value;
+            dietaryText.style.fontSize = "18px";
+            restrictions.push(dietaryText.textContent);
+            
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = 'X';
+
+            let i = 1;
+            while (localStorage.getItem("restriction-" + i) != null) {
+                i += 1;
+            }
+            localStorage.setItem("restriction-" + i, dietaryText.textContent);
+            let strName = "restriction-" + i;
+
+            deleteButton.onclick = function() {
+                dietaryList.removeChild(dietaryItem);
+                const index = restrictions.indexOf(dietaryText.textContent);
+                restrictions.splice(index, 1);
+                console.log(restrictions);
+                localStorage.removeItem(strName);
+            };
+            
+            dietaryItem.appendChild(dietaryText);
+            dietaryItem.appendChild(deleteButton);
+            dietaryList.appendChild(dietaryItem);
+            
+            
+        }
+    </script>
+    <script>
+        document.getElementById('generate-button').addEventListener('click', function() {
+            const loadingSignifier = document.getElementById('loading-signifier');
+            loadingSignifier.style.display = 'inline-block';
+
+            // Simulate the loading time (replace with actual recipe generation logic)
+            setTimeout(function() {
+                loadingSignifier.style.display = 'none';
+            }, 25000); // Simulating 15 seconds loading time
+        });
+
+        window.onload = (event) => {
+            const dietaryList = document.getElementById('dietary-list');
+            for (let i = 1; i < 10; i++) {
+                if (localStorage.getItem("restriction-" + i) != null) {
+                    const dietaryItem = document.createElement('div');
+                    dietaryItem.className = 'dietary-item';
+                    
+                    const dietaryText = document.createElement('span');
+                    dietaryText.textContent = localStorage.getItem("restriction-" + i);
+                    dietaryText.style.fontSize = "18px";
+                    restrictions.push(dietaryText.textContent);
+                    
+                    const deleteButton = document.createElement('button');
+                    deleteButton.textContent = 'X';
+                    let strName = "restriction-" + i;
+
+                    deleteButton.onclick = function() {
+                        dietaryList.removeChild(dietaryItem);
+                        const index = restrictions.indexOf(dietaryText.textContent);
+                        restrictions.splice(index, 1);
+                        console.log(restrictions);
+                        localStorage.removeItem(strName);
+                    };
+                
+                    dietaryItem.appendChild(dietaryText);
+                    dietaryItem.appendChild(deleteButton);
+                    dietaryList.appendChild(dietaryItem);
+                }
+            }
+        };
+    </script>
+</html>

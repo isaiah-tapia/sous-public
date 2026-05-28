@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sous</title>
+    <link rel="stylesheet" href="all-steps.css">
+    <style>
+        /* Add custom styles for response text */
+        .response-text {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #f9f9f9;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        .response-text h2 {
+            font-size: 1.5em;
+            margin-bottom: 0.5em;
+        }
+        .response-text p {
+            margin: 0.5em 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="taskbar-container">
+        <header>
+            <div class="taskbar">
+                <div class="left">
+                    <a href="home.html" style="text-decoration: none;">
+                        <h1>SOUS</h1>
+                    </a>
+                </div>
+                <div class="right">
+                    <a href="./SousExport/kitchen/virtual-freezer.html">
+                        <button id="virtual-kitchen-button">Virtual-Ingredients</button>
+                    </a>
+                    <a href="generator.html">
+                        <button id="generator-button">Generator</button>
+                    </a>
+                    <div class="user-actions">
+                        <a href="account.html"><img src="user-icon.png" alt="User"></a>
+                        <a href="favorites.html"><img src="heart-icon.png" alt="Favorites"></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="title"><h1>Chat With AI:</h1></div>
+        <div class="container">
+            <main>
+                <div class="instructions" id="instructions">
+                    <!-- Steps will be dynamically inserted here -->
+                </div>
+                <br>
+                <div id="loading-signifier" class="loading-signifier" style="display: none;">Loading...</div>
+                <br><br>
+                <a href="all-steps.html">
+                    <button class="return-button">Return to Recipe</button>
+                </a>
+            </main>
+        </div>
+    </div>
+    <script type="module">
+        import remarkHtml from 'https://esm.sh/remark-html@16?bundle'
+    </script>
+    <script>
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Handle DOMContentLoaded event
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Get and display the query parameter
+            const query = getQueryParam('query');
+            if (query) {
+                const stepDiv = document.createElement('div');
+                stepDiv.textContent = query;
+                const stepsContainer = document.getElementById('instructions');
+                stepsContainer.appendChild(stepDiv);
+            }
+
+            // Get values from localStorage
+            const steps = localStorage.getItem('steps');
+            const userQuery = localStorage.getItem('query-input');
+            console.log(steps, userQuery);
+
+            // Fetch data from API
+            try {
+                const response = await fetch(
+                    'https://noggin.rea.gent/forthcoming-quail-4131',
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Authorization: 'Bearer rg_v1_977b3pi9lb533hdfztx8wbbih85p893a02al_ngk',
+                        },
+                        body: JSON.stringify({
+                            recipe: steps,
+                            'user-input': userQuery,
+                        }),
+                    }
+                );
+                const responseText = await response.text();
+                const responseDiv = document.createElement('div');
+                responseDiv.className = 'response-text';
+                responseDiv.innerHTML = responseText;
+                const instructionsContainer = document.getElementById('instructions');
+                instructionsContainer.appendChild(responseDiv);
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        });
+    </script>
+    <script>
+        window.onload = (event) => {
+            const loadingSignifier = document.getElementById('loading-signifier');
+            loadingSignifier.style.display = 'inline-block';
+
+            // Simulate the loading time (replace with actual recipe generation logic)
+            setTimeout(function() {
+                loadingSignifier.style.display = 'none';
+            }, 3500); // Simulating 3.5 seconds loading time
+        };
+    </script>
+</body>
+</html>
